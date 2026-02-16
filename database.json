@@ -1,0 +1,219 @@
+{
+  "admins": [
+    {
+      "email": "admin@veridrug.com",
+      "password": "password123"
+    }
+  ],
+  "drugs": [
+    {
+      "name": "Paracetamol 500mg",
+      "company": "GSK Pharma",
+      "batch": "BTCH-H92K1L",
+      "verifyCode": "VRIF-X102",
+      "status": "Verified",
+      "expiryDate": "2027-12-15",
+      "verifiedAt": "2026-01-16T09:00:00Z",
+      "createdAt": "2026-01-16T09:00:00Z"
+    },
+    {
+      "name": "Amoxicillin 250mg",
+      "company": "Pfizer Inc.",
+      "batch": "BTCH-A11M2P",
+      "verifyCode": "VRIF-Y552",
+      "status": "Verified",
+      "expiryDate": "2027-08-22",
+      "verifiedAt": "2026-01-16T10:30:00Z",
+      "createdAt": "2026-01-16T10:30:00Z"
+    },
+    {
+      "name": "Ibuprofen 400mg",
+      "company": "Bayer AG",
+      "batch": "BTCH-I99S0X",
+      "verifyCode": "VRIF-Z881",
+      "status": "Verified",
+      "expiryDate": "2028-03-10",
+      "verifiedAt": "2026-01-16T08:15:00Z",
+      "createdAt": "2026-01-16T08:15:00Z"
+    },
+    {
+      "name": "Metformin 850mg",
+      "company": "Merck Group",
+      "batch": "BTCH-M44Q7W",
+      "verifyCode": "VRIF-A339",
+      "status": "Verified",
+      "expiryDate": "2027-11-05",
+      "verifiedAt": "2026-01-16T14:20:00Z",
+      "createdAt": "2026-01-16T14:20:00Z"
+    },
+    {
+      "name": "Atorvastatin 20mg",
+      "company": "Viatris",
+      "batch": "BTCH-L12V9N",
+      "verifyCode": "VRIF-B441",
+      "status": "Verified",
+      "expiryDate": "2027-05-30",
+      "verifiedAt": "2026-01-16T11:45:00Z",
+      "createdAt": "2026-01-16T11:45:00Z"
+    },
+    {
+      "name": "Lisinopril 10mg",
+      "company": "AstraZeneca",
+      "batch": "BTCH-L88Z2M",
+      "verifyCode": "VRIF-C552",
+      "status": "Verified",
+      "expiryDate": "2028-01-12",
+      "verifiedAt": "2026-01-16T16:10:00Z",
+      "createdAt": "2026-01-16T16:10:00Z"
+    },
+    {
+      "name": "Amlodipine 5mg",
+      "company": "Pfizer Inc.",
+      "batch": "BTCH-A66B3V",
+      "verifyCode": "VRIF-D663",
+      "status": "Verified",
+      "expiryDate": "2027-09-18",
+      "verifiedAt": "2026-01-16T12:05:00Z",
+      "createdAt": "2026-01-16T12:05:00Z"
+    },
+    {
+      "name": "Omeprazole 20mg",
+      "company": "Sandoz",
+      "batch": "BTCH-O22C4R",
+      "verifyCode": "VRIF-E774",
+      "status": "Verified",
+      "expiryDate": "2027-04-25",
+      "verifiedAt": "2026-01-16T09:30:00Z",
+      "createdAt": "2026-01-16T09:30:00Z"
+    },
+    {
+      "name": "Simvastatin 40mg",
+      "company": "Merck Group",
+      "batch": "BTCH-S11X5T",
+      "verifyCode": "VRIF-F885",
+      "status": "Verified",
+      "expiryDate": "2027-06-14",
+      "verifiedAt": "2026-01-16T15:50:00Z",
+      "createdAt": "2026-01-16T15:50:00Z"
+    },
+    {
+      "name": "Losartan 50mg",
+      "company": "Organon",
+      "batch": "BTCH-L55F6G",
+      "verifyCode": "VRIF-G996",
+      "status": "Verified",
+      "expiryDate": "2028-02-28",
+      "verifiedAt": "2026-01-16T10:25:00Z",
+      "createdAt": "2026-01-16T10:25:00Z"
+    },
+    {
+      "name": "Albuterol Inhaler",
+      "company": "GSK Pharma",
+      "batch": "BTCH-A99H7J",
+      "verifyCode": "VRIF-H117",
+      "status": "Verified",
+      "expiryDate": "2027-10-10",
+      "verifiedAt": "2026-01-16T08:40:00Z",
+      "createdAt": "2026-01-16T08:40:00Z"
+    },
+    {
+      "name": "Gabapentin 300mg",
+      "company": "Pfizer Inc.",
+      "batch": "BTCH-G33K8L",
+      "verifyCode": "VRIF-I228",
+      "status": "Verified",
+      "expiryDate": "2028-05-05",
+      "verifiedAt": "2026-01-16T13:15:00Z",
+      "createdAt": "2026-01-16T13:15:00Z"
+    },
+    {
+      "name": "Hydrochlorothiazide 25mg",
+      "company": "Teva Pharma",
+      "batch": "BTCH-H77P9Q",
+      "verifyCode": "VRIF-J339",
+      "status": "Verified",
+      "expiryDate": "2027-12-01",
+      "verifiedAt": "2026-01-16T11:55:00Z",
+      "createdAt": "2026-01-16T11:55:00Z"
+    },
+    {
+      "name": "Sertraline 50mg",
+      "company": "Viatris",
+      "batch": "BTCH-S55R0W",
+      "verifyCode": "VRIF-K441",
+      "status": "Verified",
+      "expiryDate": "2028-04-18",
+      "verifiedAt": "2026-01-16T09:10:00Z",
+      "createdAt": "2026-01-16T09:10:00Z"
+    },
+    {
+      "name": "Furosemide 40mg",
+      "company": "Sanofi",
+      "batch": "BTCH-F44T1Y",
+      "verifyCode": "VRIF-L552",
+      "status": "Verified",
+      "expiryDate": "2027-07-20",
+      "verifiedAt": "2026-01-16T14:35:00Z",
+      "createdAt": "2026-01-16T14:35:00Z"
+    },
+    {
+      "name": "Levothyroxine 50mcg",
+      "company": "AbbVie",
+      "batch": "BTCH-L11U2I",
+      "verifyCode": "VRIF-M663",
+      "status": "Verified",
+      "expiryDate": "2028-06-30",
+      "verifiedAt": "2026-01-16T10:00:00Z",
+      "createdAt": "2026-01-16T10:00:00Z"
+    },
+    {
+      "name": "Metoprolol 25mg",
+      "company": "Novartis",
+      "batch": "BTCH-M22V3O",
+      "verifyCode": "VRIF-N774",
+      "status": "Verified",
+      "expiryDate": "2027-03-15",
+      "verifiedAt": "2026-01-16T12:20:00Z",
+      "createdAt": "2026-01-16T12:20:00Z"
+    },
+    {
+      "name": "Prednisone 10mg",
+      "company": "Horizon Pharma",
+      "batch": "BTCH-P99W4S",
+      "verifyCode": "VRIF-O885",
+      "status": "Verified",
+      "expiryDate": "2027-01-20",
+      "verifiedAt": "2026-01-16T08:50:00Z",
+      "createdAt": "2026-01-16T08:50:00Z"
+    },
+    {
+      "name": "Pantoprazole 40mg",
+      "company": "Wyeth",
+      "batch": "BTCH-P55X5D",
+      "verifyCode": "VRIF-P996",
+      "status": "Verified",
+      "expiryDate": "2028-08-11",
+      "verifiedAt": "2026-01-16T15:15:00Z",
+      "createdAt": "2026-01-16T15:15:00Z"
+    },
+    {
+      "name": "Montelukast 10mg",
+      "company": "Organon",
+      "batch": "BTCH-M88Y6F",
+      "verifyCode": "VRIF-Q117",
+      "status": "Verified",
+      "expiryDate": "2027-11-22",
+      "verifiedAt": "2026-01-16T11:30:00Z",
+      "createdAt": "2026-01-16T11:30:00Z"
+    },
+    {
+      "name": "Paracetamol 1000mg",
+      "company": "Pfizer",
+      "expiryDate": "2028-12-11",
+      "batch": "BTCH-70BJ9C",
+      "verifyCode": "VRIF-QPWAPN",
+      "verifiedAt": "2026-01-16T15:51:37.564Z",
+      "createdAt": "2026-01-16T15:51:37.564Z"
+    }
+  ]
+}

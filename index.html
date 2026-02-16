@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriDrug | Secure Verification</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific tweaks for the Landing Page Hero */
+        .hero {
+            max-width: 900px;
+            margin: 5rem auto;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+        .hero h4 {
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 800;
+            margin: 1.5rem 0;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--slate-600);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+        .student-info {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            font-size: 0.9rem;
+        }
+        .feature-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 1.5rem;
+            border: 1px solid var(--slate-100);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .badge {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="container flex justify-between items-center py-6">
+        <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 0;">VeriDrug</h1>
+        <div class="flex items-center" style="gap: 1.5rem;">
+            <a href="search.html" style="text-decoration: none; color: var(--slate-600); font-weight: 500;">Verify Drug</a>
+            <a href="admin.html" class="btn-blue" style="text-decoration: none; padding: 0.6rem 1.2rem;">Admin Portal</a>
+        </div>
+    </nav>
+
+    <header class="hero animate-up">
+        <div class="student-info">
+            TGPA/2023/HND/0078/COM <br>
+            IDAM THERESA ELEJE
+        </div>
+        
+        <h4>Design and implementation of drugs verification and management <span style="color: var(--primary);">System.</span></h4>
+        
+        <p>A decentralized-style verification system ensuring every batch produced is logged, tracked, and verified for consumer safety.</p>
+        
+        <div class="flex items-center" style="justify-content: center; gap: 1rem;">
+            <a href="search.html" class="btn-blue" style="text-decoration: none; padding: 1rem 2rem; font-size: 1.1rem; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);">Start Searching</a>
+            <a href="#about" class="btn-blue" style="text-decoration: none; padding: 1rem 2rem; font-size: 1.1rem; background: white; color: var(--slate-900); border: 1px solid var(--slate-200);">Learn More</a>
+        </div>
+    </header>
+
+    <section id="about" class="container grid py-24" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        
+        <div class="feature-card">
+            <div class="badge" style="background: #eff6ff; color: var(--primary);">01</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Auto-Generated IDs</h3>
+            <p style="color: var(--slate-500); margin: 0;">Every drug gets a unique Batch and Verification ID automatically.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="badge" style="background: #f0fdf4; color: #16a34a;">02</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Real-time Lookup</h3>
+            <p style="color: var(--slate-500); margin: 0;">Instantly check the database to see if your medication is authentic.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="badge" style="background: #faf5ff; color: #9333ea;">03</div>
+            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Admin Control</h3>
+            <p style="color: var(--slate-500); margin: 0;">Simple dashboard for manufacturers to input drug data securely.</p>
+        </div>
+
+    </section>
+
+</body>
+</html>

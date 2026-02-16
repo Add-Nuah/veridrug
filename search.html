@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify | VeriDrug</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh;">
+    
+    <div style="width: 100%; max-width: 500px; text-align: center; padding: 1.5rem;">
+        <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;">Verify Medicine</h2>
+        <p style="color: var(--slate-500); margin-bottom: 2.5rem;">Check your medication's authenticity instantly.</p>
+        
+        <div class="glass" style="padding: 0.5rem; display: flex; gap: 0.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+            <input type="text" id="searchInput" placeholder="Enter VRIF Code" class="input-base" style="border: none; background: transparent; text-align: center; font-weight: 800; font-size: 1.1rem; flex: 1;">
+            <button id="searchBtn" class="btn-blue" style="border-radius: 0.8rem;">Search</button>
+        </div>
+
+        <div id="display" style="margin-top: 3rem;"></div>
+        <a href="index.html" style="display: block; margin-top: 2rem; color: var(--slate-400); text-decoration: none; font-size: 0.8rem;">← Back to Home</a>
+    </div>
+
+    <script type="module">
+        import { getDB } from './js/db.js';
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const code = document.getElementById('searchInput').value.trim().toUpperCase();
+            const db = getDB();
+            const drug = db.drugs.find(d => d.verifyCode === code);
+            const display = document.getElementById('display');
+
+            if (drug) {
+                display.innerHTML = `
+                    <div class="card animate-up" style="text-align: left; border-left: 5px solid var(--green-500);">
+                        <span style="color: var(--green-500); font-weight: 800; font-size: 10px; text-transform: uppercase;">Authentic Medication ✓</span>
+                        <h3 style="font-size: 1.8rem; margin: 0.5rem 0 0 0;">${drug.name}</h3>
+                        <p style="color: var(--primary); font-weight: 700; margin-bottom: 1rem;">${drug.company}</p>
+                        <div style="font-size: 0.8rem; color: var(--slate-500); border-top: 1px solid var(--slate-100); pt-1rem;">
+                            <p>Batch: <b>${drug.batch}</b></p>
+                            <p>Expiry: <b>${drug.expiryDate}</b></p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                display.innerHTML = `<div class="card" style="color: var(--red-500); font-weight: 700; background: #fff1f2;">Code Not Found</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

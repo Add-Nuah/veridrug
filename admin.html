@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | VeriDrug</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="glass container flex justify-between items-center py-4 px-6 mt-4 sticky top-4 z-50">
+        <h1 style="color: var(--primary); font-weight: 800; font-size: 1.5rem; margin:0;">VeriDrug <small style="color: var(--slate-400); font-size: 0.8rem;">Admin</small></h1>
+        <div class="flex items-center" style="gap: 1rem;">
+            <button id="connectBtn" class="btn-blue" style="background: var(--slate-50); color: var(--primary); padding: 0.5rem 1rem; font-size: 0.8rem; border: 1px solid var(--slate-200);">Connect Local File</button>
+            
+            <button id="exportBtn" class="btn-blue" style="background: #f0fdf4; color: #16a34a; padding: 0.5rem 1rem; font-size: 0.8rem; border: 1px solid #bbf7d0;">
+                Export JSON
+            </button>
+
+            <a href="search.html" style="text-decoration: none; color: var(--slate-600); font-size: 0.875rem; font-weight: 500;">Search View</a>
+            <button onclick="sessionStorage.clear(); location.href='login.html'" class="btn-blue" style="background: #fef2f2; color: #dc2626; padding: 0.5rem 1rem; font-size: 0.8rem;">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container grid mt-12 animate-up" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+        
+        <div class="card" style="height: fit-content; position: sticky; top: 120px;">
+            <h2 style="margin-top:0;">New Entry</h2>
+            <div class="flex" style="flex-direction: column; gap: 1rem;">
+                <div>
+                    <label style="font-size: 10px; font-weight: 800; color: var(--slate-400); text-transform: uppercase;">Drug Name</label>
+                    <input type="text" id="drugName" placeholder="e.g. Paracetamol" class="input-base">
+                </div>
+                <div>
+                    <label style="font-size: 10px; font-weight: 800; color: var(--slate-400); text-transform: uppercase;">Company</label>
+                    <input type="text" id="company" placeholder="e.g. Pfizer" class="input-base">
+                </div>
+                <div>
+                    <label style="font-size: 10px; font-weight: 800; color: var(--slate-400); text-transform: uppercase;">Expiry Date</label>
+                    <input type="date" id="expiryDate" class="input-base">
+                </div>
+                <button id="addBtn" class="btn-blue">Register & Sync</button>
+            </div>
+        </div>
+
+        <div class="card" style="grid-column: span 2; padding: 0; overflow: hidden;">
+            <div class="flex justify-between items-center" style="padding: 1.5rem; border-bottom: 1px solid var(--slate-50);">
+                <h2 style="margin:0;">Registry</h2>
+                <div class="flex items-center" style="gap: 1rem;">
+                    <input type="text" id="tableSearch" placeholder="Search..." class="input-base" style="width: 200px; padding: 0.5rem 1rem;">
+                    <span id="drugCount" style="background: var(--slate-100); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.7rem; font-weight: 800; color: var(--slate-500);">0 Drugs</span>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine & Producer</th>
+                            <th>Dates</th>
+                            <th>Security Codes</th>
+                            <th style="text-align: right;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="drugTableBody"></tbody>
+                </table>
+            </div>
+            <div id="emptyState" style="padding: 4rem; text-align: center; color: var(--slate-400); display: none;">No records found.</div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { getDB, saveDB, checkAuth, connectFile, syncToFile } from './js/db.js';
+        checkAuth();
+
+        const drugNameInput = document.getElementById('drugName');
+        const companyInput = document.getElementById('company');
+        const expiryInput = document.getElementById('expiryDate');
+        const addBtn = document.getElementById('addBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const tableBody = document.getElementById('drugTableBody');
+        const drugCount = document.getElementById('drugCount');
+        const emptyState = document.getElementById('emptyState');
+        const tableSearch = document.getElementById('tableSearch');
+
+        document.getElementById('connectBtn').addEventListener('click', async () => {
+            const data = await connectFile();
+            if (data) renderTable();
+        });
+
+        // NEW: Export function to download the JSON file
+        exportBtn.addEventListener('click', () => {
+            const db = getDB();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "veridrug-database.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+            alert("Veridrug-Database.json downloaded");
+        });
+
+        const renderTable = (filterTerm = "") => {
+            const db = getDB();
+            let drugs = db.drugs || [];
+            
+            if (filterTerm) {
+                drugs = drugs.filter(d => 
+                    d.name.toLowerCase().includes(filterTerm.toLowerCase()) || 
+                    d.company?.toLowerCase().includes(filterTerm.toLowerCase()) ||
+                    d.batch.toLowerCase().includes(filterTerm.toLowerCase())
+                );
+            }
+
+            drugCount.innerText = `${drugs.length} Drugs`;
+            tableBody.innerHTML = "";
+            emptyState.style.display = drugs.length === 0 ? "block" : "none";
+
+            [...drugs].reverse().forEach((drug) => {
+                const originalIndex = db.drugs.indexOf(drug);
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: 800; color: var(--slate-800);">${drug.name}</div>
+                        <div style="font-size: 11px; color: var(--primary);">${drug.company || 'Unknown'}</div>
+                    </td>
+                    <td>
+                        <div style="font-size: 11px;">Verified: <b>${new Date(drug.verifiedAt).toLocaleDateString()}</b></div>
+                        <div style="font-size: 11px; color: var(--red-500);">Expires: <b>${drug.expiryDate || 'N/A'}</b></div>
+                    </td>
+                    <td style="font-family: monospace; font-size: 11px;">
+                        <div>B: ${drug.batch}</div>
+                        <div style="color: var(--slate-400);">V: ${drug.verifyCode}</div>
+                    </td>
+                    <td style="text-align: right;">
+                        <button onclick="deleteEntry(${originalIndex})" style="background: none; border: none; color: var(--slate-400); cursor: pointer; padding: 5px;">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        };
+
+        tableSearch.addEventListener('input', (e) => renderTable(e.target.value));
+
+        addBtn.addEventListener('click', async () => {
+            if (!drugNameInput.value || !companyInput.value || !expiryInput.value) return alert("Fill all fields");
+
+            const db = getDB();
+            db.drugs.push({
+                name: drugNameInput.value,
+                company: companyInput.value,
+                expiryDate: expiryInput.value,
+                batch: "BTCH-" + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                verifyCode: "VRIF-" + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                verifiedAt: new Date().toISOString()
+            });
+
+            saveDB(db);         
+            await syncToFile(); 
+            drugNameInput.value = ""; companyInput.value = ""; expiryInput.value = "";
+            renderTable();
+        });
+
+        window.deleteEntry = async (index) => {
+            if(!confirm("Delete?")) return;
+            const db = getDB();
+            db.drugs.splice(index, 1);
+            saveDB(db);
+            await syncToFile(); 
+            renderTable();
+        };
+
+        renderTable();
+    </script>
+</body>
+</html>
